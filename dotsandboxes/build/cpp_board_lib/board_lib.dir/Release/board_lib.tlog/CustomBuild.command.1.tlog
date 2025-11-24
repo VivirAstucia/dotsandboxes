@@ -1,0 +1,10 @@
+^C:\USERS\PRRAJ\ONEDRIVE\DOCUMENTS\PROJECTS\STARTER-CODE\STARTER-CODE\DOTSANDBOXES\CPP_BOARD_LIB\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/prraj/OneDrive/Documents/Projects/starter-code/starter-code/dotsandboxes -BC:/Users/prraj/OneDrive/Documents/Projects/starter-code/starter-code/dotsandboxes/build --check-stamp-file C:/Users/prraj/OneDrive/Documents/Projects/starter-code/starter-code/dotsandboxes/build/cpp_board_lib/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

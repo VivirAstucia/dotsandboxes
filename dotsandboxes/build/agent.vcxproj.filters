@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\prraj\OneDrive\Documents\Projects\starter-code\starter-code\dotsandboxes\src\submission\agent.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\prraj\OneDrive\Documents\Projects\starter-code\starter-code\dotsandboxes\src\controller.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\prraj\OneDrive\Documents\Projects\starter-code\starter-code\dotsandboxes\src\run.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\prraj\OneDrive\Documents\Projects\starter-code\starter-code\dotsandboxes\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{04E75ECA-E02D-328B-B2A2-B486E604D3AD}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/prraj/OneDrive/Documents/Projects/starter-code/starter-code/dotsandboxes/build/cmake_install.cmake",
+		"C:/Users/prraj/OneDrive/Documents/Projects/starter-code/starter-code/dotsandboxes/build/cpp_board_lib/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

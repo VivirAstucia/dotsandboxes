@@ -1,0 +1,67 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ALL_BUILD", "ALL_BUILD.vcxproj", "{99C5E46E-4000-3A85-8D9F-7E1FC5072124}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93} = {D59051E5-919B-386D-BEF3-1501A7CDCF93}
+		{DE277616-4B62-30B5-8863-ABD4BD594C67} = {DE277616-4B62-30B5-8863-ABD4BD594C67}
+		{4062802B-3435-398C-94A6-5BE62D01E379} = {4062802B-3435-398C-94A6-5BE62D01E379}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ZERO_CHECK", "..\\ZERO_CHECK.vcxproj", "{D59051E5-919B-386D-BEF3-1501A7CDCF93}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "board_lib", "board_lib.vcxproj", "{DE277616-4B62-30B5-8863-ABD4BD594C67}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93} = {D59051E5-919B-386D-BEF3-1501A7CDCF93}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "board_lib_test", "board_lib_test.vcxproj", "{4062802B-3435-398C-94A6-5BE62D01E379}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93} = {D59051E5-919B-386D-BEF3-1501A7CDCF93}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+		MinSizeRel|x64 = MinSizeRel|x64
+		RelWithDebInfo|x64 = RelWithDebInfo|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{99C5E46E-4000-3A85-8D9F-7E1FC5072124}.Debug|x64.ActiveCfg = Debug|x64
+		{99C5E46E-4000-3A85-8D9F-7E1FC5072124}.Release|x64.ActiveCfg = Release|x64
+		{99C5E46E-4000-3A85-8D9F-7E1FC5072124}.MinSizeRel|x64.ActiveCfg = MinSizeRel|x64
+		{99C5E46E-4000-3A85-8D9F-7E1FC5072124}.RelWithDebInfo|x64.ActiveCfg = RelWithDebInfo|x64
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93}.Debug|x64.ActiveCfg = Debug|x64
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93}.Debug|x64.Build.0 = Debug|x64
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93}.Release|x64.ActiveCfg = Release|x64
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93}.Release|x64.Build.0 = Release|x64
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93}.MinSizeRel|x64.ActiveCfg = MinSizeRel|x64
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93}.MinSizeRel|x64.Build.0 = MinSizeRel|x64
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93}.RelWithDebInfo|x64.ActiveCfg = RelWithDebInfo|x64
+		{D59051E5-919B-386D-BEF3-1501A7CDCF93}.RelWithDebInfo|x64.Build.0 = RelWithDebInfo|x64
+		{DE277616-4B62-30B5-8863-ABD4BD594C67}.Debug|x64.ActiveCfg = Debug|x64
+		{DE277616-4B62-30B5-8863-ABD4BD594C67}.Debug|x64.Build.0 = Debug|x64
+		{DE277616-4B62-30B5-8863-ABD4BD594C67}.Release|x64.ActiveCfg = Release|x64
+		{DE277616-4B62-30B5-8863-ABD4BD594C67}.Release|x64.Build.0 = Release|x64
+		{DE277616-4B62-30B5-8863-ABD4BD594C67}.MinSizeRel|x64.ActiveCfg = MinSizeRel|x64
+		{DE277616-4B62-30B5-8863-ABD4BD594C67}.MinSizeRel|x64.Build.0 = MinSizeRel|x64
+		{DE277616-4B62-30B5-8863-ABD4BD594C67}.RelWithDebInfo|x64.ActiveCfg = RelWithDebInfo|x64
+		{DE277616-4B62-30B5-8863-ABD4BD594C67}.RelWithDebInfo|x64.Build.0 = RelWithDebInfo|x64
+		{4062802B-3435-398C-94A6-5BE62D01E379}.Debug|x64.ActiveCfg = Debug|x64
+		{4062802B-3435-398C-94A6-5BE62D01E379}.Debug|x64.Build.0 = Debug|x64
+		{4062802B-3435-398C-94A6-5BE62D01E379}.Release|x64.ActiveCfg = Release|x64
+		{4062802B-3435-398C-94A6-5BE62D01E379}.Release|x64.Build.0 = Release|x64
+		{4062802B-3435-398C-94A6-5BE62D01E379}.MinSizeRel|x64.ActiveCfg = MinSizeRel|x64
+		{4062802B-3435-398C-94A6-5BE62D01E379}.MinSizeRel|x64.Build.0 = MinSizeRel|x64
+		{4062802B-3435-398C-94A6-5BE62D01E379}.RelWithDebInfo|x64.ActiveCfg = RelWithDebInfo|x64
+		{4062802B-3435-398C-94A6-5BE62D01E379}.RelWithDebInfo|x64.Build.0 = RelWithDebInfo|x64
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CF6E1684-302D-3716-B486-F4C91A8B7737}
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal
