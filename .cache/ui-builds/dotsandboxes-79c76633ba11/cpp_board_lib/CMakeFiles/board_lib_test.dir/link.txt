@@ -1,1 +1,0 @@
-/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/board_lib_test.dir/link.d CMakeFiles/board_lib_test.dir/src/tests/board_test.cpp.o CMakeFiles/board_lib_test.dir/src/lib/board.cpp.o CMakeFiles/board_lib_test.dir/src/lib/utils.cpp.o -o board_lib_test

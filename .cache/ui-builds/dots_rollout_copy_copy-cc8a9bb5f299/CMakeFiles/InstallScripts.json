@@ -1,8 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/prraj/Documents/Projects/_dotsandboxes/.cache/ui-builds/dots_rollout_copy_copy-cc8a9bb5f299/cmake_install.cmake",
-		"/home/prraj/Documents/Projects/_dotsandboxes/.cache/ui-builds/dots_rollout_copy_copy-cc8a9bb5f299/cpp_board_lib/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

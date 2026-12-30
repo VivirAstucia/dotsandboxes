@@ -1,2 +1,0 @@
-/usr/bin/ar qc libboard_lib.a CMakeFiles/board_lib.dir/src/lib/board.cpp.o CMakeFiles/board_lib.dir/src/lib/utils.cpp.o
-/usr/bin/ranlib libboard_lib.a
