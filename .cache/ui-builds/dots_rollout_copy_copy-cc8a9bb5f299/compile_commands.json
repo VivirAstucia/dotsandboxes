@@ -1,0 +1,50 @@
+[
+{
+  "directory": "/home/prraj/Documents/Projects/_dotsandboxes/.cache/ui-builds/dots_rollout_copy_copy-cc8a9bb5f299",
+  "command": "/usr/bin/c++  -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/include -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/include -g -std=c++23 -o CMakeFiles/agent.dir/src/submission/agent.cpp.o -c /home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/src/submission/agent.cpp",
+  "file": "/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/src/submission/agent.cpp",
+  "output": "CMakeFiles/agent.dir/src/submission/agent.cpp.o"
+},
+{
+  "directory": "/home/prraj/Documents/Projects/_dotsandboxes/.cache/ui-builds/dots_rollout_copy_copy-cc8a9bb5f299",
+  "command": "/usr/bin/c++  -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/include -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/include -g -std=c++23 -o CMakeFiles/agent.dir/src/controller.cpp.o -c /home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/src/controller.cpp",
+  "file": "/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/src/controller.cpp",
+  "output": "CMakeFiles/agent.dir/src/controller.cpp.o"
+},
+{
+  "directory": "/home/prraj/Documents/Projects/_dotsandboxes/.cache/ui-builds/dots_rollout_copy_copy-cc8a9bb5f299",
+  "command": "/usr/bin/c++  -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/include -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/include -g -std=c++23 -o CMakeFiles/agent.dir/src/run.cpp.o -c /home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/src/run.cpp",
+  "file": "/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/src/run.cpp",
+  "output": "CMakeFiles/agent.dir/src/run.cpp.o"
+},
+{
+  "directory": "/home/prraj/Documents/Projects/_dotsandboxes/.cache/ui-builds/dots_rollout_copy_copy-cc8a9bb5f299/cpp_board_lib",
+  "command": "/usr/bin/c++  -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/include -g -std=c++23 -o CMakeFiles/board_lib.dir/src/lib/board.cpp.o -c /home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/src/lib/board.cpp",
+  "file": "/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/src/lib/board.cpp",
+  "output": "cpp_board_lib/CMakeFiles/board_lib.dir/src/lib/board.cpp.o"
+},
+{
+  "directory": "/home/prraj/Documents/Projects/_dotsandboxes/.cache/ui-builds/dots_rollout_copy_copy-cc8a9bb5f299/cpp_board_lib",
+  "command": "/usr/bin/c++  -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/include -g -std=c++23 -o CMakeFiles/board_lib.dir/src/lib/utils.cpp.o -c /home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/src/lib/utils.cpp",
+  "file": "/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/src/lib/utils.cpp",
+  "output": "cpp_board_lib/CMakeFiles/board_lib.dir/src/lib/utils.cpp.o"
+},
+{
+  "directory": "/home/prraj/Documents/Projects/_dotsandboxes/.cache/ui-builds/dots_rollout_copy_copy-cc8a9bb5f299/cpp_board_lib",
+  "command": "/usr/bin/c++  -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/include -g -std=c++23 -o CMakeFiles/board_lib_test.dir/src/tests/board_test.cpp.o -c /home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/src/tests/board_test.cpp",
+  "file": "/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/src/tests/board_test.cpp",
+  "output": "cpp_board_lib/CMakeFiles/board_lib_test.dir/src/tests/board_test.cpp.o"
+},
+{
+  "directory": "/home/prraj/Documents/Projects/_dotsandboxes/.cache/ui-builds/dots_rollout_copy_copy-cc8a9bb5f299/cpp_board_lib",
+  "command": "/usr/bin/c++  -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/include -g -std=c++23 -o CMakeFiles/board_lib_test.dir/src/lib/board.cpp.o -c /home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/src/lib/board.cpp",
+  "file": "/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/src/lib/board.cpp",
+  "output": "cpp_board_lib/CMakeFiles/board_lib_test.dir/src/lib/board.cpp.o"
+},
+{
+  "directory": "/home/prraj/Documents/Projects/_dotsandboxes/.cache/ui-builds/dots_rollout_copy_copy-cc8a9bb5f299/cpp_board_lib",
+  "command": "/usr/bin/c++  -I/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/include -g -std=c++23 -o CMakeFiles/board_lib_test.dir/src/lib/utils.cpp.o -c /home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/src/lib/utils.cpp",
+  "file": "/home/prraj/Documents/Projects/_dotsandboxes/dots_rollout_copy_copy/cpp_board_lib/src/lib/utils.cpp",
+  "output": "cpp_board_lib/CMakeFiles/board_lib_test.dir/src/lib/utils.cpp.o"
+}
+]

@@ -1,219 +1,67 @@
-# Bot Battles - Dots and Boxes
+# Dots and Boxes
 
-A competitive Dots and Boxes game framework where you can build AI agents in C++ or Python and battle them against each other through a web interface.
+## Usage
 
-## Prerequisites
+Run from the repo root with Python 3.10+. Building `dots_rollout` requires CMake and a C++23 compiler.
 
-- **Python 3.9+** with pip
-- **CMake 3.10+** (for C++ agents)
-- **C++ compiler** with C++14 support (g++, clang, or MSVC)
+### Web
 
-## Install Python Dependencies
-
-```bash
-pip install fastapi uvicorn pydantic
-```
-
-## Launch Game Server
-
-```bash
+```sh
+python3 -m pip install fastapi uvicorn pydantic
 python3 ui.py
 ```
 
-The server will start on `http://localhost:8000`. Open this URL in your web browser to access the game interface.
+Open [localhost:8000](http://localhost:8000), pick two players, and start a game. Enter the board size in boxes.
 
-## Available Bots
+### Backtest
 
-### Starter Agents
-- **python_agent** - Python starter agent (random moves)
-- **cpp_agent** - C++ starter agent (random moves)
-- **Human** - Play manually through the web interface
-
-### Creating More Agents
-The server **automatically recognizes** any new agents you create! Simply:
-- Copy an existing agent folder (e.g., `cp -r python_agent python_agent2`)
-- The new agent will appear in the dropdown automatically
-- You can create as many agents as you want (python_agent2, cpp_agent2, cpp_agent3, etc.)
-
-## How to Play
-
-1. **Start the server:** Run `python3 ui.py`
-2. **Open browser:** Navigate to `http://localhost:8000`
-3. **Select agents:** Choose Player 1 and Player 2 from the dropdowns
-4. **Configure board:** Set board dimensions (rows/cols) and initial random lines
-5. **Start game:** Click "Start New Game"
-6. **Watch or play:** 
-   - If playing as **Human**, click on the board to draw lines
-   - If watching **bots**, they will play automatically
-7. **View results:** See final scores and time taken for each player
-
-## Project Structure
-
-```
-starter-code/
-├── ui.py                    # Main game server (DO NOT EDIT)
-├── static/                  # Web interface (DO NOT EDIT)
-├── python_agent/           # Python starter agent
-│   ├── agent.py            # Agent framework
-│   ├── board.py            # Board utilities
-│   ├── controller.py       # Game controller
-│   └── submission/         # EDIT THIS FOLDER
-│       └── agent.py        # YOUR IMPLEMENTATION HERE
-└── cpp_agent/              # C++ starter agent
-    ├── src/
-    │   └── submission/     # EDIT THIS FOLDER
-    │       └── agent.cpp   # YOUR IMPLEMENTATION HERE
-    ├── include/            # Headers (DO NOT EDIT)
-    ├── cpp_board_lib/      # Board library (DO NOT EDIT)
-    └── CMakeLists.txt      # Build config (DO NOT EDIT)
+```sh
+python3 backtest.py dots_rollout py_rand --rows 6 --cols 6 --games 12 --swap --board none
 ```
 
-### Important: Submission Guidelines
-- **ONLY edit files inside `submission/` folders**
-- **Submit ONLY the file from the `submission/` folder**
-- Do NOT modify any other files (agent.py, board.py, controller.py, CMakeLists.txt, etc.)
-- The server expects the same folder structure
+`--rows` and `--cols` count dots, so this runs 12 games on a 5×5 grid of boxes. `--swap` alternates who goes first.
 
-## Game Rules - Dots and Boxes
+## `dots_rollout` working
 
-- Players take turns drawing lines between adjacent dots
-- When a player completes a box (all 4 sides):
-  - They capture that box and score **+1 point**
-  - They get **another turn immediately**
-- Game ends when all boxes are captured
-- **Player with most boxes wins**
+Start at `makeMove` in [agent.cpp](dots_rollout/src/submission/agent.cpp).
 
-### Move Format
-- **Horizontal line:** `row col true`
-- **Vertical line:** `row col false`
+### 1. Loading the board and setting a deadline
 
----
+`makeMove` gets `legalMoves` and subtracts `gameTimeUsedMs` from `kGameBudgetMs`. It sets a `deadline` using the smaller of the remaining budget and 850 ms. If there’s only one legal edge, `chooseMove` returns it immediately.
 
-## Building C++ Agents (Optional to test)
+`buildFastState` makes a compact copy of the board called `root`. `drawn` tracks which edges are filled, `sides` counts the drawn sides per box, and `edgeBox` maps each edge to its neighbors. During a simulation, `applyEdge` updates the affected boxes and edge lists. A capture adds to `scores[turn]` and keeps the same player. Otherwise `applyEdge` switches `turn`.
 
+### 2. Checking for chains and loops
 
-```bash
-cd cpp_agent/build
-cmake ..
-cmake --build . --config Release
-cd ../..
-```
+`buildLoonyBoard` follows open edges between boxes. It accepts positions where every unclaimed box has two drawn sides and belongs to a chain of at least three boxes or an even loop of at least four. It stores the lengths in `pos.chains` and `pos.loops`.
 
+`loonyChooseComponent` opens the shortest chain if only chains remain. On mixed boards it can use `loonyValue` and `loonyControlledValue` to decide what to open. The player taking a chain can leave two boxes for their opponent, who then has to open the next component. For a loop, the handout is four boxes. Once the solver picks a component, `chooseSimpleLoonyMove` finds an edge that opens it.
 
----
+### 3. Trying exact search
 
-## Advanced: Creating Your Own Agent
+If the chain and loop solver has no move, `shouldSearchExactly` checks `remainingEdges`. On the 6×6-dot board, it tries exact search with 24 to 36 open edges. With fewer than 24, it requires a capture. `chooseExactMove` checks the time left and budgets at most 200 ms for the search.
 
-To create your own agent, edit the `make_move` function (Python) or `makeMove` function (C++) in the appropriate file inside the `submission/` folder:
+`EndgameSearch::solve` starts with a bitmask called `remaining`, with one bit per open edge. To try a move, `search` clears that edge’s bit to get `child`. If the move captures boxes, it adds them to the score and recurses for the same player. Otherwise the turn passes and `search` negates the child score. Alpha-beta pruning skips branches that can’t change the result. Cached bounds save work when another move order reaches the same mask. If the search times out, `solve` returns no move.
 
-- **Python:** Edit `python_agent/submission/agent.py`
-- **C++:** Edit `cpp_agent/src/submission/agent.cpp`
+### 4. Simulating safe moves
 
-**Note:** For C++ agents, the UI automatically rebuilds your code when you start a game, so you don't need to manually run build commands!
+`chooseRolloutMove` calls `collectCandidates` to find edges that won’t add a third side to any box. It saves the board after each candidate edge. If a capture is available, `collectCandidates` returns an empty list and the bot falls back to the heuristic.
 
-### Debugging Your Agent
+`sampleCandidates` copies a candidate’s board into `scratch` before each `playout`. `pickPolicyEdge` looks for captures first, then safe edges. If it has to give boxes away, it favors smaller groups. It can use `doubleCrossEdge` to leave two boxes for the opponent and keep control. If the rest of the board is a clean chain and loop position, `simpleLoonyRootMargin` gives the score difference without playing out those edges.
 
-Both Python and C++ agents have access to a logger for debugging:
+Each playout adds its score difference to `totalMargin` and increments `samples`. Once the first candidate has 64 samples, `pruneCandidates` starts dropping the lower half each round, keeping at least two candidates. When time runs out, `chooseRolloutMove` picks the edge with the highest `meanMargin()` (`totalMargin / samples`).
 
-**Python:**
-```python
-from custom_logger import logger
+### 5. Falling back to the heuristic
 
-def make_move(controller: Controller) -> Tuple[bool, Move]:
-    log('Hi from make_move function')
-    time_ms = controller.get_time_ms()
-    log(f'Time remaining: {time_ms} ms')
-    # Your code here
-```
+`chooseHeuristicMove` calls `findChains` and `rankOpeningMoves`. If there are chains and no safe edges, it calls `chooseHeuristicEndgame`. Otherwise `chooseOpeningMove` takes a capture if one exists, then tries a safe edge, then a sacrifice or the first free edge.
 
-**C++:**
-```cpp
-#include "customLogger.h"
+`chooseMove` uses the first legal edge if `board.isValidMove` rejects the pick. `controller.makeMove` draws the edge and returns whether the bot should play again.
 
-std::pair<bool, Move> makeMove(Controller &controller) {
-    Log("Hi from makeMove function");
-    Log(controller.getTimeMs());
-    // Your code here
-}
-```
+## Benchmark
 
-Logger output appears in the terminal where you ran `python3 ui.py`.
+From the 12-game backtest above. Average time per move is the time charged to each bot divided by the number of edges it drew.
 
-### Creating Multiple Bots (Optional)
-
-If you want to create multiple bots, simply duplicate the agent folder:
-
-**Python:**
-```bash
-cp -r python_agent python_agent2
-# Edit python_agent2/submission/agent.py
-```
-
-**C++:**
-```bash
-cp -r cpp_agent cpp_agent2
-# Edit cpp_agent2/src/submission/agent.cpp
-# remember to delete the build folder in case you copied that as well
-```
-
-The server will automatically detect, build (for C++), and list your new agents!
-
----
-
-## Troubleshooting
-
-### "Agent did not respond" error
-- **C++ agents:** Verify the agent is built: `ls cpp_agent/build/agent`
-- **Python agents:** Test standalone: `python3 -m python_agent`
-- Check for infinite loops or crashes in your code
-
-### Build errors (C++)
-```bash
-# Clean and rebuild
-cd cpp_agent/build
-rm -rf *
-cmake ..
-cmake --build . --config Release
-```
-
-### Port already in use
-```bash
-# Kill existing server (macOS/Linux)
-lsof -ti:8000 | xargs kill -9
-
-# Or use a different port in ui.py
-```
-
-### Time limit exceeded
-- For testing your code with the UI, we have set the time limit to be 60 seconds per move
-- Optimize your search algorithm
-
----
-
-## Configuration Options
-
-Edit `ui.py` to customize:
-
-```python
-TIME_LIMIT_SECS = 60  # Total time per move (seconds)
-```
-
----
-
-## Agent Communication Protocol
-
-Agents communicate with the server via stdin/stdout using these commands:
-
-| Command | Description |
-|---------|-------------|
-| `!REQ_PLAYER_NUM` | Request player ID (1 or 2) |
-| `!REQ_BOARD` | Request current board state |
-| `!REQ_TIME` | Request remaining time in milliseconds |
-| `!REQ_MOVES` | Request opponent's moves |
-| `!SENDING_MOVES` | Send your moves to server |
-
-The controller handles this automatically - you don't need to implement the protocol yourself.
-
----
-
-**Happy Bot Building!**
+| Bot | Moves | Average time per move |
+| --- | ---: | ---: |
+| `dots_rollout` | 360 | 280.3 ms |
+| `py_rand` | 360 | 0.76 ms |

@@ -17,6 +17,7 @@
 #include <utility>
 #include <vector>
 #include <chrono>
+#include <climits>
 
 // Cross-platform force inline macro
 #ifdef _MSC_VER

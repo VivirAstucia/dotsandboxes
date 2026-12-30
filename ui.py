@@ -1,3 +1,4 @@
+import hashlib
 import os
 import signal
 import sys
@@ -26,6 +27,10 @@ class Board(BaseModel):
     verticalLines: List[List[int]]
     gridOwner: List[List[int]]
 
+    def normalize_edges(self):
+        self.horizontalLines = [[int(value != 0) for value in row] for row in self.horizontalLines]
+        self.verticalLines = [[int(value != 0) for value in row] for row in self.verticalLines]
+
     def __str__(self):
         stringify_grid = lambda grid: '\n'.join([' '.join([str(x) for x in row]) for row in grid])
 
@@ -53,7 +58,7 @@ class MoveBotResponse(BaseModel):
 
 
 app = FastAPI()
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/static", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "static")), name="static")
 
 cpp_agents = []
 python_agents = []
@@ -106,44 +111,62 @@ def get_all_agents(dir):
 STEP 2: Build the cpp agents
 '''
 
-def build_cpp_agent(dir):
+def _find_cpp_executable(build_dir):
+    paths = [
+        os.path.join(build_dir, subdir, name)
+        for subdir in ['Release', 'Debug', '']
+        for name in ['agent.exe', 'agent']
+    ]
+    for path in paths:
+        if os.path.isfile(path):
+            return path
+    return None
+
+
+def _sources_newer(source_dir, executable):
+    built_at = os.path.getmtime(executable)
+    for root, dirs, files in os.walk(source_dir):
+        dirs[:] = [name for name in dirs if name not in {'build', '.cache', '__pycache__'}]
+        for name in files:
+            if os.path.getmtime(os.path.join(root, name)) > built_at:
+                return True
+    return False
+
+
+def build_cpp_agent(dir, *, rebuild=False):
     '''
     dir: expects full path
     returns: path to agent executable
     '''
-    build_dir = os.path.join(dir, "build")
+    source_dir = os.path.realpath(dir)
+    identity = hashlib.sha256(source_dir.encode()).hexdigest()[:12]
+    bot_name = os.path.basename(source_dir)
+    build_dir = os.path.join(os.getcwd(), '.cache', 'ui-builds', f'{bot_name}-{identity}')
+
+    executable = _find_cpp_executable(build_dir)
+    if not rebuild and executable is not None and not _sources_newer(source_dir, executable):
+        return [executable]
+
     os.makedirs(build_dir, exist_ok=True)
-    
-    # Check if executable already exists first
-    paths = [os.path.join(build_dir, d, 'agent.exe') for d in ['Release', 'Debug', '']]
-    for path in paths:
-        if os.path.exists(path):
-            return [path]
-    
-    # If not found, try to build
     try:
-        sps.run(['cmake', '..'], cwd=build_dir, check=True, capture_output=True, text=True)
-        result = sps.run(["cmake", "--build", ".", "--config", "Release"], cwd=build_dir, check=True, capture_output=True, text=True)
-        
-        # Check again after build
-        for path in paths:
-            if os.path.exists(path):
-                return [path]
+        sps.run(['cmake', '-S', source_dir, '-B', build_dir], check=True, capture_output=True, text=True)
+        build_command = ['cmake', '--build', build_dir, '--config', 'Release']
+        if rebuild:
+            build_command.append('--clean-first')
+        sps.run(build_command, check=True, capture_output=True, text=True)
     except sps.CalledProcessError as e:
         print(f"Build failed for {dir}:")
         print(f"STDOUT: {e.stdout}")
         print(f"STDERR: {e.stderr}")
-        # Still check if executable exists despite build error
-        for path in paths:
-            if os.path.exists(path):
-                print(f"Using existing executable: {path}")
-                return [path]
         raise
 
-    raise FileNotFoundError(f"Agent executable not found in: {paths}")
+    executable = _find_cpp_executable(build_dir)
+    if executable is None:
+        raise FileNotFoundError(f"Agent executable not found in: {build_dir}")
+    return [executable]
 
 def get_python_agent(bot):
-    return f"{sys.executable} -m {bot}".split()
+    return [sys.executable, "-m", bot]
 
 
 '''
@@ -443,19 +466,8 @@ def send_all_agents():
 async def start_new_game_endpoint(request: NewGameRequest):
     await close_procs()
 
-    # sanitize the board for backend
     board = request.board
-    for i, row in enumerate(board.horizontalLines):
-        for j, ele in enumerate(row):
-            if ele != 0:
-                board.horizontalLines[i][j] = 1
-
-    for i, row in enumerate(board.verticalLines):
-        for j, ele in enumerate(row):
-            if ele != 0:
-                board.verticalLines[i][j] = 1
-
-
+    board.normalize_edges()
     await start_new_game(request.bot1, request.bot2, board)
 
 
